@@ -1,12 +1,13 @@
 const fetch = require('node-fetch');
 
-// MiniMax API 配置
-// 请在环境变量中设置 MINIMAX_API_KEY
-const API_KEY = process.env.MINIMAX_API_KEY || '';
-const API_URL = 'https://api.minimax.chat/v1/text/chatcompletion_v2';
+// 通义千问 API 配置
+// 请在环境变量中设置 QWEN_API_KEY（也支持用之前MiniMax的key）
+const API_KEY = process.env.QWEN_API_KEY || process.env.MINIMAX_API_KEY || '';
+const API_URL = 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions';
+const MODEL = 'qwen-plus';
 
 /**
- * 调用 MiniMax AI 理解用户的清洗指令
+ * 调用通义千问 AI 理解用户的清洗指令
  * @param {string[]} headers - 表头
  * @param {any[][]} rows - 数据行
  * @param {string} userInstruction - 用户指令
@@ -14,7 +15,7 @@ const API_URL = 'https://api.minimax.chat/v1/text/chatcompletion_v2';
  */
 async function understandAndClean(headers, rows, userInstruction) {
   if (!API_KEY) {
-    throw new Error('MINIMAX_API_KEY 环境变量未设置');
+    throw new Error('QWEN_API_KEY 环境变量未设置');
   }
 
   // 构建 prompt，把表格数据压缩展示（前20行作为样本）
@@ -68,7 +69,7 @@ ${tablePreview}
       'Authorization': `Bearer ${API_KEY}`,
     },
     body: JSON.stringify({
-      model: 'MiniMax-M2.7',
+      model: MODEL,
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userPrompt },
@@ -79,7 +80,7 @@ ${tablePreview}
 
   if (!response.ok) {
     const errText = await response.text();
-    throw new Error(`MiniMax API 错误: ${response.status} - ${errText}`);
+    throw new Error(`千问 API 错误: ${response.status} - ${errText}`);
   }
 
   const data = await response.json();
@@ -87,10 +88,12 @@ ${tablePreview}
 
   // 解析 JSON 响应
   try {
-    // 尝试提取 JSON（可能在 markdown 代码块里）
+    // 提取 JSON（可能在 markdown 代码块里）
     const jsonMatch = content.match(/```(?:json)?\n?([\s\S]*?)\n?```/) || [null, content];
     const jsonStr = jsonMatch[1] || content;
-    return JSON.parse(jsonStr);
+    // 去掉可能混入的思考标签
+    const cleaned = jsonStr.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+    return JSON.parse(cleaned);
   } catch (e) {
     // JSON 解析失败，返回原始数据
     console.error('AI 返回解析失败:', content);
