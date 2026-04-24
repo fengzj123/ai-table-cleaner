@@ -1,0 +1,136 @@
+<view class="container">
+
+  <!-- 上传区域 -->
+  <view class="card">
+    <view class="card-title">上传表格</view>
+
+    <view wx:if="{{!hasFile}}" class="upload-zone" bindtap="chooseFile">
+      <view class="icon">📊</view>
+      <view class="text text-main">点击上传文件</view>
+      <view class="text">或将文件拖拽到此处</view>
+      <view class="text text-sm mt-sm">支持 .xlsx .xls .csv 文件</view>
+    </view>
+
+    <view wx:else class="file-info">
+      <view class="file-header">
+        <view class="file-name">
+          <text class="emoji">📋</text>
+          <text>{{fileName}}</text>
+        </view>
+        <view class="change-file" bindtap="resetFile">重新选择</view>
+      </view>
+
+      <view class="file-meta">
+        <view class="meta-tag">📐 {{rowCount}} 行</view>
+        <view class="meta-tag">📊 {{colCount}} 列</view>
+      </view>
+
+      <!-- 列标签 -->
+      <view class="column-tags">
+        <view wx:for="{{originalHeaders}}" wx:key="index" class="column-tag">{{item}}</view>
+      </view>
+
+      <!-- 表格预览（只显示前100行） -->
+      <view class="table-preview mt-md">
+        <scroll-view scroll-x="true">
+          <view class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th wx:for="{{originalHeaders}}" wx:key="index">{{item}}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr wx:for="{{previewRows}}" wx:for-item="row" wx:key="rowIndex">
+                  <td wx:for="{{row}}" wx:for-item="cell" wx:key="cellIndex">{{cell || '-'}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </view>
+        </scroll-view>
+        <view wx:if="{{rowCount > 100}}" class="preview-hint">显示前100行，共{{rowCount}}行</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 清洗结果 -->
+  <view wx:if="{{hasResult}}" class="card result-card">
+    <view class="result-header">
+      <view class="card-title" style="margin-bottom:0">清洗结果</view>
+      <view class="badge">✨ 完成</view>
+    </view>
+
+    <view class="change-summary">
+      <view class="label">变更摘要</view>
+      <view class="text">{{changeSummary}}</view>
+    </view>
+
+    <view class="table-preview">
+      <scroll-view scroll-x="true">
+        <view class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th wx:for="{{resultHeaders}}" wx:key="index">{{item}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr wx:for="{{resultPreviewRows}}" wx:for-item="row" wx:key="rowIndex">
+                <td wx:for="{{row}}" wx:for-item="cell" wx:key="cellIndex">{{cell || '-'}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </view>
+      </scroll-view>
+      <view wx:if="{{resultRows.length > 100}}" class="preview-hint">显示前100行，共{{resultRows.length}}行</view>
+    </view>
+
+    <view class="action-buttons">
+      <button class="action-btn primary" bindtap="downloadResult">
+        📥 下载结果
+      </button>
+      <button class="action-btn secondary" bindtap="restoreOriginal">
+        ↩️ 还原
+      </button>
+    </view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view wx:if="{{hasFile}}" class="card input-card">
+    <view class="card-title">输入清洗指令</view>
+
+    <view class="input-wrapper">
+      <textarea
+        class="instruction-input"
+        placeholder="说说你想怎么清洗表格..."
+        value="{{instruction}}"
+        bindinput="onInstructionChange"
+        maxlength="200"
+      />
+    </view>
+
+    <button
+      class="send-btn {{loading ? 'loading' : ''}}"
+      bindtap="sendInstruction"
+    >
+      <view wx:if="{{loading}}" class="loading-dots">
+        <view></view><view></view><view></view>
+      </view>
+      <view wx:else>🚀 发送指令</view>
+    </button>
+  </view>
+
+  <!-- 示例指令 -->
+  <view wx:if="{{hasFile}}" class="card hints-card">
+    <view class="card-title">常见指令</view>
+    <view class="hints-list">
+      <view class="hint-item" bindtap="useHint" data-hint="删除重复行">删除重复行</view>
+      <view class="hint-item" bindtap="useHint" data-hint="删除空白行">删除空白行</view>
+      <view class="hint-item" bindtap="useHint" data-hint="把空值填成0">把空值填成0</view>
+      <view class="hint-item" bindtap="useHint" data-hint="统一日期格式">统一日期格式</view>
+      <view class="hint-item" bindtap="useHint" data-hint="删除包含某个关键词的行">删除关键词行</view>
+      <view class="hint-item" bindtap="useHint" data-hint="给数据排序">给数据排序</view>
+    </view>
+  </view>
+
+</view>

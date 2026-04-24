@@ -1,0 +1,51 @@
+{
+  "lazyCodeLoading": "requiredComponents",
+  "pages": [
+    "pages/index/index",
+    "pages/history/index",
+    "pages/help/index",
+    "pages/mine/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0F0D1A",
+    "navigationBarTitleText": "AI表格清洗",
+    "navigationBarTextStyle": "white",
+    "navigationBarShadowColor": "rgba(255,255,255,0.08)",
+    "backgroundColor": "#0F0D1A",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#64748B",
+    "selectedColor": "#A78BFA",
+    "backgroundColor": "rgba(15,13,26,0.95)",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/home.png",
+        "selectedIconPath": "assets/home-active.png"
+      },
+      {
+        "pagePath": "pages/history/index",
+        "text": "历史",
+        "iconPath": "assets/history.png",
+        "selectedIconPath": "assets/history-active.png"
+      },
+      {
+        "pagePath": "pages/help/index",
+        "text": "帮助",
+        "iconPath": "assets/help.png",
+        "selectedIconPath": "assets/help-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "assets/mine.png",
+        "selectedIconPath": "assets/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

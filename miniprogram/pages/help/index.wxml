@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="page-title">帮助中心</view>
+  <view class="page-desc">遇到问题？这里有你想要的答案。</view>
+
+  <view wx:for="{{questions}}" wx:key="index" class="qa-item">
+    <view class="question">{{item.q}}</view>
+    <view class="answer">{{item.a}}</view>
+  </view>
+
+  <view class="contact">
+    <view class="contact-title">联系我们</view>
+    <view class="contact-desc">
+      如有其他问题或建议，欢迎通过以下方式联系我们。
+    </view>
+  </view>
+
+  <view class="version-info">
+    <view class="version-badge">AI 表格清洗 v1.0.0</view>
+  </view>
+</view>

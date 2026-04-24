@@ -1,0 +1,56 @@
+<view class="container">
+
+  <!-- 用户卡片 -->
+  <view class="user-card">
+    <view class="user-info">
+      <view class="avatar">👤</view>
+      <view class="user-detail">
+        <view class="nickname">微信用户</view>
+        <view class="user-badge">✨ 探索中</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="menu-card">
+    <view class="menu-item">
+      <view class="menu-icon blue">📊</view>
+      <view class="menu-content">
+        <view class="menu-text">使用统计</view>
+        <view class="menu-desc">查看清洗记录和数据</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item">
+      <view class="menu-icon green">💡</view>
+      <view class="menu-content">
+        <view class="menu-text">意见反馈</view>
+        <view class="menu-desc">帮助我们做得更好</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item">
+      <view class="menu-icon orange">⭐</view>
+      <view class="menu-content">
+        <view class="menu-text">给我们评分</view>
+        <view class="menu-desc">好评是对我们最大的支持</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item">
+      <view class="menu-icon purple">ℹ️</view>
+      <view class="menu-content">
+        <view class="menu-text">关于我们</view>
+        <view class="menu-desc">了解产品更多信息</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 底部 -->
+  <view class="footer">
+    <view class="version-badge">AI 表格清洗 v1.0.0</view>
+    <view class="version-text mt-sm">Made with <text class="heart">❤</text> using MiniMax AI</view>
+  </view>
+
+</view>

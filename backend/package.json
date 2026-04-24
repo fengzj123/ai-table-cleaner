@@ -1,0 +1,20 @@
+{
+  "name": "ai-table-cleaner-backend",
+  "version": "1.0.0",
+  "description": "AI Table Cleaner Backend API",
+  "main": "server.js",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "xlsx": "^0.18.5",
+    "node-fetch": "^2.7.0",
+    "cors": "^2.8.5"
+  }
+}

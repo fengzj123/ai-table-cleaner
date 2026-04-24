@@ -1,0 +1,4 @@
+appid: your_appid_here
+name: ai-table-cleaner
+backend: ./routes
+cloudFunctionName: ai-table-cleaner-api

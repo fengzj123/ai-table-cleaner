@@ -1,0 +1,164 @@
+/* 历史页样式 */
+
+page {
+  background: var(--color-bg);
+}
+
+.container {
+  padding: 16px;
+}
+
+/* 头部统计 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0 16px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-count {
+  font-size: 13px;
+  color: #64748B;
+  background: #F1F5F9;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.clear-btn {
+  font-size: 14px;
+  color: #EF4444;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #FEF2F2;
+  transition: all 0.2s;
+}
+
+.clear-btn:active {
+  background: #FEE2E2;
+  transform: scale(0.97);
+}
+
+/* 历史列表 */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item {
+  background: white;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid #F1F5F9;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.history-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #2563EB, #3B82F6);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.history-item:active {
+  transform: scale(0.99);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.history-item:active::before {
+  opacity: 1;
+}
+
+.file-icon {
+  font-size: 32px;
+  margin-right: 12px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.file-content {
+  flex: 1;
+}
+
+.file-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: #1E293B;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.file-name .badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  background: #ECFDF5;
+  color: #047857;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.file-meta {
+  font-size: 13px;
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-dot {
+  width: 3px;
+  height: 3px;
+  background: #CBD5E1;
+  border-radius: 50%;
+}
+
+.delete-btn {
+  padding: 10px;
+  font-size: 16px;
+  opacity: 0.5;
+  transition: all 0.2s;
+}
+
+.delete-btn:active {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* 空状态 */
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.empty-icon {
+  font-size: 72px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+.empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 8px;
+}
+
+.empty-desc {
+  font-size: 14px;
+  color: #94A3B8;
+}
